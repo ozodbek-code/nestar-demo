@@ -1,5 +1,11 @@
+import { Container, Stack } from "@mui/material";
+
 const PropertyDetail = () => {
-    return <div>PROPERTY DETAIL</div>;
+    return (
+        <>
+         <Container>PROPERTY DETAIL</Container>
+        </>
+    );
 };
 
 export default PropertyDetail;
