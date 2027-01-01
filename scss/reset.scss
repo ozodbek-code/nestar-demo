@@ -115,11 +115,6 @@ a {
 }
 img {
   vertical-align: bottom;
-  &.project_card {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-  }
 }
 blockquote,
 q {
@@ -146,13 +141,5 @@ input[type="password"]::-ms-reveal {
 }
 textarea:focus {
   outline: 0;
-}
-#simple-tabpanel-all {
-  & > div {
-    padding: 0;
-  }
-}
-.css-10klw3m {
-  height: auto;
 }
 
