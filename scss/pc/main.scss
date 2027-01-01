@@ -1,8 +1,13 @@
 // IMPORTS
 
 @import "../variables.scss";
+@import "./general.scss";
 @import "./homepage/homepage.scss";
 @import "./property/property.scss";
+@import "./agent/agent.scss";
+@import "./community/community.scss";
+@import "./cs/cs.scss";
+@import "./mypage/mypage.scss";
 
 #pc-wrap {
   #top {

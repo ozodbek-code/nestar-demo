@@ -3,6 +3,8 @@ import Top from "@/libs/Top";
 import { Stack } from "@mui/material";
 import Head from "next/head";
 import HeaderFilter from "../homepage/HeaderFilter";
+import "swiper/css";
+import "swiper/css/pagination";
 
 const withLayoutMain = (Component: any) => {
   return (props: any) => {
