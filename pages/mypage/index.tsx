@@ -9,6 +9,7 @@ import MyProperties from "@/libs/components/mypage/MyProperties";
 import RecentlyVisited from "@/libs/components/mypage/RecentlyVisited";
 import WriteArticle from "@/libs/components/mypage/WriteArticle";
 import { followers, followings } from "@/libs/data/mypage";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 import { Stack } from "@mui/material";
 import { NextPage } from "next";
 import { useRouter } from "next/router";
@@ -27,24 +28,29 @@ const sections: Record<string, ReactNode> = {
 };
 
 const MyPage: NextPage = () => {
+  const device = useDeviceDetect();
   const { query } = useRouter();
   const category =
     Object.keys(sections).find((key) => key === query.category) ?? "myProfile";
 
-  return (
-    <div id="my-page">
-      <Stack className="container">
-        <Stack className={"back-frame"}>
-          <Stack className={"left-config"}>
-            <MyMenu category={category} />
+  if (device === "mobile") {
+    return <Stack>My Page Mobile</Stack>;
+  } else {
+    return (
+      <div id="my-page">
+        <Stack className="container">
+          <Stack className={"back-frame"}>
+            <Stack className={"left-config"}>
+              <MyMenu category={category} />
+            </Stack>
+            <div className="main-config" key={category}>
+              {sections[category]}
+            </div>
           </Stack>
-          <div className="main-config" key={category}>
-            {sections[category]}
-          </div>
         </Stack>
-      </Stack>
-    </div>
-  );
+      </div>
+    );
+  }
 };
 
 export default withLayoutBasic(MyPage);

@@ -1,0 +1,53 @@
+#mobile-wrap {
+  #property-list-page {
+    padding: 20px 16px 40px;
+    background: #f6f6f6;
+    color: #181a20;
+    .page-title {
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .toolbar {
+      margin: 16px 0;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      button {
+        color: #181a20;
+        font-family: $font;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .filter-button {
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: #fff;
+      }
+    }
+    .filter-main {
+      margin-bottom: 20px;
+      .property-location {
+        height: auto;
+      }
+    }
+    .list-config {
+      gap: 20px;
+    }
+    .card-config {
+      width: 100%;
+      height: auto;
+      margin-bottom: 0;
+      .bottom {
+        height: auto;
+      }
+    }
+    .pagination-config {
+      margin-top: 30px;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+  }
+}

@@ -1,0 +1,366 @@
+// SHARED WITH MOBILE, overrides are in scss/mobile/property/detail.scss
+#pc-wrap,
+#mobile-wrap {
+  #property-detail-page {
+    background: #fff;
+    padding: 143px 0 100px;
+    color: #181a20;
+    font-family: $font;
+    p {
+      font-family: $font;
+      line-height: normal;
+    }
+    .property-detail-config {
+      width: 100%;
+      gap: 30px;
+    }
+    .panel-title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #181a20;
+      font-family: $font;
+      font-size: 14px;
+      line-height: 26px;
+      outline: none;
+      &:focus {
+        border-color: #181a20;
+      }
+    }
+    input {
+      height: 55px;
+      padding: 15px;
+    }
+    textarea {
+      height: 120px;
+      padding: 20px;
+      resize: none;
+    }
+
+    // TITLE, IMAGES
+    .property-info-config {
+      gap: 30px;
+      .info {
+        flex-direction: row;
+        justify-content: space-between;
+        .title-main {
+          font-size: 30px;
+          font-weight: 600;
+          letter-spacing: 0.6px;
+          text-transform: capitalize;
+        }
+        .top-box {
+          flex-direction: row;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 17px;
+          .city {
+            color: #717171;
+            font-size: 13px;
+          }
+          .divider {
+            width: 1px;
+            height: 20px;
+            background: #ddd;
+          }
+          .buy-rent {
+            color: #eb6753;
+            font-size: 15px;
+            font-weight: 600;
+          }
+          .date {
+            font-size: 15px;
+          }
+        }
+        .bottom-box {
+          flex-direction: row;
+          gap: 15px;
+          .option {
+            flex-direction: row;
+            gap: 8px;
+            p {
+              font-size: 15px;
+            }
+          }
+        }
+        .right-box {
+          align-items: flex-end;
+          p {
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 0.52px;
+          }
+          .buttons {
+            flex-direction: row;
+            gap: 11px;
+            margin-bottom: 27px;
+            p {
+              font-size: 18px;
+              font-weight: 400;
+            }
+            .button-box {
+              flex-direction: row;
+              align-items: center;
+              gap: 5px;
+            }
+          }
+        }
+      }
+      .images {
+        gap: 10px;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 12px;
+        }
+        .main-image {
+          height: 600px;
+        }
+        .sub-images {
+          flex-direction: row;
+          gap: 10px;
+          .sub-img-box {
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    // DESCRIPTION
+    .property-desc-config {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 22px;
+      .left-config {
+        width: 960px;
+        gap: 40px;
+      }
+      .options-config {
+        flex-direction: row;
+        justify-content: space-between;
+        .option {
+          flex-direction: row;
+          gap: 17px;
+          .svg-box {
+            width: 56px;
+            height: 50px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            img {
+              width: 24px;
+            }
+          }
+          .title {
+            font-size: 15px;
+            font-weight: 600;
+          }
+          .option-data {
+            font-size: 15px;
+          }
+        }
+      }
+      .panel {
+        gap: 30px;
+        padding: 30px 38px;
+        border-radius: 12px;
+        border: 1px solid #c4c4c4;
+      }
+      .prop-desc-config {
+        .desc {
+          font-size: 14px;
+          line-height: 26px;
+        }
+        .details-box {
+          flex-direction: row;
+          gap: 230px;
+          .detail {
+            flex-direction: row;
+            gap: 38px;
+            font-size: 14px;
+            line-height: 35px;
+            strong {
+              width: 121px;
+              font-weight: 600;
+            }
+            span {
+              line-height: 35px;
+            }
+          }
+        }
+      }
+      .image-box {
+        height: 510px;
+        border: 1px solid #c4c4c4;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+      .map-box {
+        height: 400px;
+        iframe {
+          border-radius: 12px;
+        }
+      }
+      .review-cnt {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+      }
+      .review-list {
+        align-items: center;
+        gap: 20px;
+        .review-config {
+          width: 100%;
+          gap: 15px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid #c4c4c4;
+          .img-name-box {
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+            .img-box {
+              width: 65px;
+              height: 65px;
+              border-radius: 50%;
+              background: #f6f6f6;
+              border: 1px solid #b9b9b9;
+              object-fit: cover;
+            }
+            .name {
+              font-size: 15px;
+              font-weight: 600;
+            }
+            .date {
+              font-size: 13px;
+            }
+          }
+          .description {
+            font-size: 14px;
+            line-height: 26px;
+          }
+        }
+      }
+      .leave-review-config {
+        .submit-review {
+          align-self: flex-end;
+          width: 256px;
+          height: 54px;
+          border-radius: 12px;
+          border: 1px solid #c4c4c4;
+          color: #181a20;
+          font-family: $font;
+          font-size: 15px;
+          font-weight: 600;
+        }
+      }
+
+      // CONTACT
+      .right-config {
+        width: 318px;
+        padding: 30px 25px;
+        gap: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(196, 196, 196, 0.79);
+        box-shadow: 0px 1px 4px 0px rgba(24, 26, 32, 0.07);
+        .image-info {
+          flex-direction: row;
+          align-items: center;
+          gap: 18px;
+          img {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            object-fit: cover;
+          }
+          .name-phone-listings {
+            gap: 5px;
+            font-size: 14px;
+            .name {
+              font-size: 15px;
+              font-weight: 600;
+            }
+            .phone-number {
+              flex-direction: row;
+              align-items: center;
+              gap: 6px;
+              white-space: nowrap;
+              svg {
+                font-size: 17px;
+              }
+            }
+            .listings {
+              font-weight: 600;
+              text-decoration: underline;
+            }
+          }
+        }
+        label {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .send-message {
+          height: 54px;
+          border-radius: 12px;
+          background: #eb6753;
+          color: #fff;
+          font-family: $font;
+          font-size: 15px;
+          font-weight: 600;
+        }
+      }
+    }
+
+    // SIMILAR PROPERTIES
+    .similar-properties-config {
+      margin-top: 45px;
+      gap: 40px;
+      .title-pagination-box {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        .main-title {
+          font-size: 30px;
+          font-weight: 600;
+          letter-spacing: 0.6px;
+        }
+        .sub-title {
+          font-size: 14px;
+          line-height: 26px;
+        }
+        .pagination-box {
+          flex-direction: row;
+          align-items: center;
+          gap: 22px;
+          svg {
+            cursor: pointer;
+          }
+          .swiper-pagination-bullet-active {
+            background: #181a20;
+          }
+        }
+      }
+      .similar-homes-swiper {
+        width: 100%;
+        .similar-homes-slide {
+          width: 410px;
+        }
+      }
+    }
+  }
+}

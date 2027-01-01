@@ -4,6 +4,7 @@
 @import "./general.scss";
 @import "./homepage/homepage.scss";
 @import "./property/property.scss";
+@import "./property/detail.scss";
 @import "./agent/agent.scss";
 @import "./community/community.scss";
 @import "./cs/cs.scss";
@@ -23,6 +24,9 @@
         z-index: 99;
         align-items: center;
         border-top: 1px solid rgba(255, 255, 255, 0.07);
+        &.transparent {
+          background-color: #181a209e;
+        }
         .container {
           flex-direction: row;
           align-items: center;

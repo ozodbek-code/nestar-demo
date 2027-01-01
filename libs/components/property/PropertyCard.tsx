@@ -9,7 +9,7 @@ const PropertyCard = ({ property }: { property: Property }) => {
   return (
     <Stack className="card-config">
       <Stack className="top">
-        <Link href={"/property/detail"}>
+        <Link href={`/property/detail?id=${property.id}`}>
           <img src={property.image} alt="" />
         </Link>
         {property.top && (
@@ -25,7 +25,7 @@ const PropertyCard = ({ property }: { property: Property }) => {
       <Stack className="bottom">
         <Stack className="name-address">
           <Stack className="name">
-            <Link href={"/property/detail"}>
+            <Link href={`/property/detail?id=${property.id}`}>
               <Typography>{property.title}</Typography>
             </Link>
           </Stack>
