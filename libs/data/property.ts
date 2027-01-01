@@ -1,8 +1,6 @@
 // Static demo data for the property page. Replace with API data later.
 import { properties as allProperties } from "./homepage";
 
-export const properties = allProperties.slice(0, 9);
-
 export const locations = [
   "SEOUL",
   "BUSAN",
@@ -26,9 +24,6 @@ export const squares = [0, 25, 50, 75, 100, 125, 150, 200, 300, 500];
 // Property detail page
 export const findProperty = (id?: string | string[]) =>
   allProperties.find((property) => property.id === id) ?? allProperties[0];
-
-export const similarProperties = (id: string) =>
-  allProperties.filter((property) => property.id !== id).slice(0, 6);
 
 export const propertyDetail = {
   date: "2026-12-20",

@@ -1,4 +1,5 @@
 import { Property } from "@/libs/data/homepage";
+import { showFallbackImage } from "@/libs/propertyMapper";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -10,7 +11,7 @@ const PropertyCard = ({ property }: { property: Property }) => {
     <Stack className="card-config">
       <Stack className="top">
         <Link href={`/property/detail?id=${property.id}`}>
-          <img src={property.image} alt="" />
+          <img src={property.image} alt="" onError={showFallbackImage} />
         </Link>
         {property.top && (
           <Box component={"div"} className={"top-badge"}>

@@ -1,5 +1,5 @@
-import { trendProperties } from "@/libs/data/homepage";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import useProperties from "@/libs/hooks/useProperties";
 import EastIcon from "@mui/icons-material/East";
 import WestIcon from "@mui/icons-material/West";
 import { Box, Stack } from "@mui/material";
@@ -9,6 +9,11 @@ import TrendPropertyCard from "./TrendPropertyCard";
 
 const TrendProperties = () => {
   const device = useDeviceDetect();
+  // Eng ko'p like olgan 8 ta uy (GET_PROPERTIES)
+  const { list, message } = useProperties({
+    limit: 8,
+    sort: "propertyLikes",
+  });
   if (device === "mobile") {
     return (
       <Stack className={"trend-properties"}>
@@ -16,19 +21,23 @@ const TrendProperties = () => {
           <Stack className={"info-box"}>
             <span>Trend Properties</span>
           </Stack>
-          <Swiper
-            key="mobile"
-            className={"trend-property-swiper"}
-            slidesPerView={"auto"}
-            centeredSlides={true}
-            spaceBetween={15}
-          >
-            {trendProperties.map((property) => (
-              <SwiperSlide key={property.id} className={"trend-property-slide"}>
-                <TrendPropertyCard property={property} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          {list.length === 0 ? (
+            <p>{message}</p>
+          ) : (
+            <Swiper
+              key="mobile"
+              className={"trend-property-swiper"}
+              slidesPerView={"auto"}
+              centeredSlides={true}
+              spaceBetween={15}
+            >
+              {list.map((property) => (
+                <SwiperSlide key={property.id} className={"trend-property-slide"}>
+                  <TrendPropertyCard property={property} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          )}
         </Stack>
       </Stack>
     );
@@ -50,26 +59,30 @@ const TrendProperties = () => {
             </Box>
           </Stack>
           <Stack className={"card-box"}>
-            <Swiper
-              className={"trend-property-swiper"}
-              slidesPerView={"auto"}
-              spaceBetween={15}
-              modules={[Navigation, Pagination]}
-              navigation={{
-                nextEl: ".swiper-trend-next",
-                prevEl: ".swiper-trend-prev",
-              }}
-              pagination={{ el: ".swiper-trend-pagination", clickable: true }}
-            >
-              {trendProperties.map((property) => (
-                <SwiperSlide
-                  key={property.id}
-                  className={"trend-property-slide"}
-                >
-                  <TrendPropertyCard property={property} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
+            {list.length === 0 ? (
+              <p>{message}</p>
+            ) : (
+              <Swiper
+                className={"trend-property-swiper"}
+                slidesPerView={"auto"}
+                spaceBetween={15}
+                modules={[Navigation, Pagination]}
+                navigation={{
+                  nextEl: ".swiper-trend-next",
+                  prevEl: ".swiper-trend-prev",
+                }}
+                pagination={{ el: ".swiper-trend-pagination", clickable: true }}
+              >
+                {list.map((property) => (
+                  <SwiperSlide
+                    key={property.id}
+                    className={"trend-property-slide"}
+                  >
+                    <TrendPropertyCard property={property} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            )}
           </Stack>
         </Stack>
       </Stack>

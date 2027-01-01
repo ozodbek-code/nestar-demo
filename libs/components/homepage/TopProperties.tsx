@@ -1,5 +1,5 @@
-import { topProperties } from "@/libs/data/homepage";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import useProperties from "@/libs/hooks/useProperties";
 import EastIcon from "@mui/icons-material/East";
 import WestIcon from "@mui/icons-material/West";
 import { Box, Stack } from "@mui/material";
@@ -9,6 +9,11 @@ import TopPropertyCard from "./TopPropertyCard";
 
 const TopProperties = () => {
   const device = useDeviceDetect();
+  // Reytingi eng yuqori 8 ta uy (GET_PROPERTIES)
+  const { list, message } = useProperties({
+    limit: 8,
+    sort: "propertyRank",
+  });
   if (device === "mobile") {
     return (
       <Stack className={"top-properties"}>
@@ -16,19 +21,23 @@ const TopProperties = () => {
           <Stack className={"info-box"}>
             <span>Top properties</span>
           </Stack>
-          <Swiper
-            key="mobile"
-            className={"top-property-swiper"}
-            slidesPerView={"auto"}
-            centeredSlides={true}
-            spaceBetween={15}
-          >
-            {topProperties.map((property) => (
-              <SwiperSlide key={property.id} className={"top-property-slide"}>
-                <TopPropertyCard property={property} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          {list.length === 0 ? (
+            <p>{message}</p>
+          ) : (
+            <Swiper
+              key="mobile"
+              className={"top-property-swiper"}
+              slidesPerView={"auto"}
+              centeredSlides={true}
+              spaceBetween={15}
+            >
+              {list.map((property) => (
+                <SwiperSlide key={property.id} className={"top-property-slide"}>
+                  <TopPropertyCard property={property} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          )}
         </Stack>
       </Stack>
     );
@@ -50,26 +59,30 @@ const TopProperties = () => {
             </Box>
           </Stack>
           <Stack className={"card-box"}>
-            <Swiper
-              className={"top-property-swiper"}
-              slidesPerView={"auto"}
-              spaceBetween={15}
-              modules={[Navigation, Pagination]}
-              navigation={{
-                nextEl: ".swiper-top-next",
-                prevEl: ".swiper-top-prev",
-              }}
-              pagination={{ el: ".swiper-top-pagination", clickable: true }}
-            >
-              {topProperties.map((property) => (
-                <SwiperSlide
-                  key={property.id}
-                  className={"top-property-slide"}
-                >
-                  <TopPropertyCard property={property} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
+            {list.length === 0 ? (
+              <p>{message}</p>
+            ) : (
+              <Swiper
+                className={"top-property-swiper"}
+                slidesPerView={"auto"}
+                spaceBetween={15}
+                modules={[Navigation, Pagination]}
+                navigation={{
+                  nextEl: ".swiper-top-next",
+                  prevEl: ".swiper-top-prev",
+                }}
+                pagination={{ el: ".swiper-top-pagination", clickable: true }}
+              >
+                {list.map((property) => (
+                  <SwiperSlide
+                    key={property.id}
+                    className={"top-property-slide"}
+                  >
+                    <TopPropertyCard property={property} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            )}
           </Stack>
         </Stack>
       </Stack>

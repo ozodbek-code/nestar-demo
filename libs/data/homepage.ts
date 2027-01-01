@@ -53,18 +53,6 @@ export const properties: Property[] = [
   { id: "m2", type: "APARTMENT", title: "Grey Wall Residence", desc: "Calm living room with soft light", address: "Yeonsu-gu, Incheon", image: "/img/property/bigImage.png", price: "265,000", beds: 2, rooms: 3, square: 92, views: 402, likes: 47, rent: true },
 ];
 
-export const trendProperties = [...properties]
-  .sort((a, b) => b.likes - a.likes)
-  .slice(0, 8);
-
-export const popularProperties = [...properties]
-  .sort((a, b) => b.views - a.views)
-  .slice(0, 7);
-
-export const topProperties = [...properties]
-  .sort((a, b) => Number(b.top ?? false) - Number(a.top ?? false))
-  .slice(0, 8);
-
 export const topAgents: Agent[] = [
   { id: "a1", name: "Sofia", type: "AGENT", image: "/img/profile/girl.svg", properties: 24, views: 412, likes: 96, liked: true },
   { id: "a2", name: "Martin", type: "AGENT", image: "/img/profile/defaultUser.svg", properties: 18, views: 365, likes: 81 },

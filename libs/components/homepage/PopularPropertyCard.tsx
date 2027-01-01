@@ -1,4 +1,5 @@
 import { Property } from "@/libs/data/homepage";
+import { FALLBACK_IMAGE } from "@/libs/propertyMapper";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import { Box, Divider, IconButton, Stack, Typography } from "@mui/material";
 
@@ -8,7 +9,7 @@ const PopularPropertyCard = ({ property }: { property: Property }) => {
       <Box
         component={"div"}
         className={"card-img"}
-        style={{ backgroundImage: `url(${property.image})` }}
+        style={{ backgroundImage: `url(${property.image}), url(${FALLBACK_IMAGE})` }}
       >
         {property.top && (
           <div className={"status"}>

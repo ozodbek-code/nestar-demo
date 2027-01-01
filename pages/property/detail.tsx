@@ -1,16 +1,17 @@
+import { GET_PROPERTY } from "@/apollo/user/query";
 import PropertyBigCard from "@/libs/components/common/PropertyBigCard";
 import withLayoutFull from "@/libs/components/layout/LayoutFull";
 import Gallery from "@/libs/components/property/Gallery";
 import Review from "@/libs/components/property/Review";
-import { topAgents } from "@/libs/data/homepage";
-import { user } from "@/libs/data/mypage";
-import {
-  findProperty,
-  propertyDetail,
-  reviews,
-  similarProperties,
-} from "@/libs/data/property";
+import { propertyDetail, reviews } from "@/libs/data/property";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import useProperties from "@/libs/hooks/useProperties";
+import { isMongoId, toDemoDetail, toDetail } from "@/libs/propertyMapper";
+import {
+  GetPropertyData,
+  GetPropertyVariables,
+} from "@/libs/types/property/property";
+import { useQuery } from "@apollo/client";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import CallOutlinedIcon from "@mui/icons-material/CallOutlined";
@@ -30,12 +31,42 @@ import { useRouter } from "next/router";
 import { Navigation, Pagination as SwiperPagination } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-const agent = topAgents[0];
-
 const PropertyDetail: NextPage = () => {
   const device = useDeviceDetect();
-  const { query } = useRouter();
-  const property = findProperty(query.id);
+  const { query, isReady } = useRouter();
+  const id = String(query.id ?? ""); // URL dagi ?id=... qiymati
+
+  // Bitta uyni id'si bo'yicha olamiz (GET_PROPERTY)
+  const { data, error } = useQuery<GetPropertyData, GetPropertyVariables>(
+    GET_PROPERTY,
+    {
+      variables: { input: id },
+      skip: !isMongoId(id), // demo id bo'lsa, serverga so'rov yuborilmaydi
+    },
+  );
+
+  // Pastdagi slider uchun eng yangi uylar (GET_PROPERTIES)
+  const { list: latest } = useProperties({ limit: 7, sort: "createdAt" });
+
+  // Xato bo'lsa uning matnini, ma'lumot hali kelmagan bo'lsa "Loading..." ni ko'rsatamiz
+  if (error || !isReady || (isMongoId(id) && !data)) {
+    return (
+      <div id={"property-detail-page"}>
+        <div className={"container"}>
+          {error ? error.message : "Loading..."}
+        </div>
+      </div>
+    );
+  }
+
+  // Server javobini sahifaga mos ko'rinishga o'tkazamiz
+  const { property, images, date, year, agent } = data
+    ? toDetail(data.getProperty)
+    : toDemoDetail(id);
+
+  // Hozir ochilgan uyni slider ro'yxatidan olib tashlaymiz
+  const others = latest.filter((item) => item.id !== property.id).slice(0, 6);
+
   const dealTypes = [
     property.barter && "Barter",
     property.rent && "Rent",
@@ -45,7 +76,7 @@ const PropertyDetail: NextPage = () => {
   const options = [
     { title: "Bedroom", data: property.beds, icon: <img src="/img/icons/bed.svg" alt="" /> },
     { title: "Room", data: property.rooms, icon: <img src="/img/icons/room.svg" alt="" /> },
-    { title: "Year Build", data: propertyDetail.year, icon: <CalendarTodayOutlinedIcon /> },
+    { title: "Year Build", data: year, icon: <CalendarTodayOutlinedIcon /> },
     { title: "Size", data: `${property.square} m2`, icon: <img src="/img/icons/expand.svg" alt="" /> },
     { title: "Property Type", data: property.type, icon: <HomeOutlinedIcon /> },
   ];
@@ -58,7 +89,7 @@ const PropertyDetail: NextPage = () => {
       { title: "Bedrooms", data: property.beds },
     ],
     [
-      { title: "Year Built", data: propertyDetail.year },
+      { title: "Year Built", data: year },
       { title: "Property Type", data: property.type },
       { title: "Property Options", data: `For ${dealTypes.join(", ")}` },
     ],
@@ -76,9 +107,7 @@ const PropertyDetail: NextPage = () => {
                   {property.title}
                 </Typography>
                 <Stack className={"top-box"}>
-                  <Typography className={"city"}>
-                    {property.address}
-                  </Typography>
+                  <Typography className={"city"}>{property.address}</Typography>
                   <Stack className={"divider"}></Stack>
                   {dealTypes.map((type) => (
                     <Typography className={"buy-rent"} key={String(type)}>
@@ -88,7 +117,7 @@ const PropertyDetail: NextPage = () => {
                   <Stack className={"divider"}></Stack>
                   <AccessTimeIcon fontSize="small" />
                   <Typography className={"date"}>
-                    {moment(propertyDetail.date).format("DD MMMM, YYYY")}
+                    {moment(date).format("DD MMMM, YYYY")}
                   </Typography>
                 </Stack>
                 <Stack className={"bottom-box"}>
@@ -124,10 +153,7 @@ const PropertyDetail: NextPage = () => {
                 <Typography>${property.price}</Typography>
               </Stack>
             </Stack>
-            <Gallery
-              images={[property.image, ...propertyDetail.images]}
-              key={property.id}
-            />
+            <Gallery images={images} key={property.id} />
           </Stack>
           <Stack className={"property-desc-config"}>
             <Stack className={"left-config"}>
@@ -137,9 +163,7 @@ const PropertyDetail: NextPage = () => {
                     <Stack className={"svg-box"}>{icon}</Stack>
                     <Stack>
                       <Typography className={"title"}>{title}</Typography>
-                      <Typography className={"option-data"}>
-                        {data}
-                      </Typography>
+                      <Typography className={"option-data"}>{data}</Typography>
                     </Stack>
                   </Stack>
                 ))}
@@ -210,10 +234,7 @@ const PropertyDetail: NextPage = () => {
                   Leave A Review
                 </Typography>
                 <textarea placeholder={"Write your review"}></textarea>
-                <Button
-                  className={"submit-review"}
-                  endIcon={<NorthEastIcon />}
-                >
+                <Button className={"submit-review"} endIcon={<NorthEastIcon />}>
                   Submit Review
                 </Button>
               </Stack>
@@ -230,7 +251,7 @@ const PropertyDetail: NextPage = () => {
                   </Link>
                   <Stack className={"phone-number"}>
                     <CallOutlinedIcon />
-                    <span>{user.phone}</span>
+                    <span>{agent.phone}</span>
                   </Stack>
                   <Link href={"/property"} className={"listings"}>
                     View Listings
@@ -260,44 +281,46 @@ const PropertyDetail: NextPage = () => {
               </Button>
             </Stack>
           </Stack>
-          <Stack className={"similar-properties-config"}>
-            <Stack className={"title-pagination-box"}>
-              <Box component={"div"}>
-                <Typography className={"main-title"}>
-                  Destination Property
-                </Typography>
-                <Typography className={"sub-title"}>
-                  Other properties you may like
-                </Typography>
-              </Box>
-              <Stack className={"pagination-box"}>
-                <WestIcon className={"swiper-similar-prev"} />
-                <div className={"swiper-similar-pagination"}></div>
-                <EastIcon className={"swiper-similar-next"} />
+          {others.length > 0 && (
+            <Stack className={"similar-properties-config"}>
+              <Stack className={"title-pagination-box"}>
+                <Box component={"div"}>
+                  <Typography className={"main-title"}>
+                    Destination Property
+                  </Typography>
+                  <Typography className={"sub-title"}>
+                    Other properties you may like
+                  </Typography>
+                </Box>
+                <Stack className={"pagination-box"}>
+                  <WestIcon className={"swiper-similar-prev"} />
+                  <div className={"swiper-similar-pagination"}></div>
+                  <EastIcon className={"swiper-similar-next"} />
+                </Stack>
               </Stack>
+              <Swiper
+                key={device}
+                className={"similar-homes-swiper"}
+                slidesPerView={"auto"}
+                spaceBetween={35}
+                modules={[Navigation, SwiperPagination]}
+                navigation={{
+                  nextEl: ".swiper-similar-next",
+                  prevEl: ".swiper-similar-prev",
+                }}
+                pagination={{
+                  el: ".swiper-similar-pagination",
+                  clickable: true,
+                }}
+              >
+                {others.map((item) => (
+                  <SwiperSlide className={"similar-homes-slide"} key={item.id}>
+                    <PropertyBigCard property={item} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
             </Stack>
-            <Swiper
-              key={device}
-              className={"similar-homes-swiper"}
-              slidesPerView={"auto"}
-              spaceBetween={35}
-              modules={[Navigation, SwiperPagination]}
-              navigation={{
-                nextEl: ".swiper-similar-next",
-                prevEl: ".swiper-similar-prev",
-              }}
-              pagination={{
-                el: ".swiper-similar-pagination",
-                clickable: true,
-              }}
-            >
-              {similarProperties(property.id).map((item) => (
-                <SwiperSlide className={"similar-homes-slide"} key={item.id}>
-                  <PropertyBigCard property={item} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </Stack>
+          )}
         </Stack>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { showFallbackImage } from "@/libs/propertyMapper";
 import { Stack } from "@mui/material";
 import { useState } from "react";
 
@@ -7,7 +8,12 @@ const Gallery = ({ images }: { images: string[] }) => {
   return (
     <Stack className={"images"}>
       <Stack className={"main-image"}>
-        <img src={selected} alt={"main-image"} />
+        <img
+          src={selected}
+          alt={"main-image"}
+          key={selected}
+          onError={showFallbackImage}
+        />
       </Stack>
       <Stack className={"sub-images"}>
         {images.map((image) => (
@@ -16,7 +22,7 @@ const Gallery = ({ images }: { images: string[] }) => {
             onClick={() => setSelected(image)}
             key={image}
           >
-            <img src={image} alt={"sub-image"} />
+            <img src={image} alt={"sub-image"} onError={showFallbackImage} />
           </Stack>
         ))}
       </Stack>

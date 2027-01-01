@@ -1,8 +1,8 @@
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
 import Filter from "@/libs/components/property/Filter";
 import PropertyCard from "@/libs/components/property/PropertyCard";
-import { properties } from "@/libs/data/property";
 import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
+import useProperties from "@/libs/hooks/useProperties";
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import TuneIcon from "@mui/icons-material/Tune";
 import {
@@ -16,9 +16,21 @@ import {
 import { NextPage } from "next";
 import { useState } from "react";
 
+const LIMIT = 9; // bitta sahifadagi uylar soni
+
 const PropertyList: NextPage = () => {
   const device = useDeviceDetect();
   const [filterOpen, setFilterOpen] = useState(false);
+  const [page, setPage] = useState(1); // tanlangan sahifa raqami
+
+  // page o'zgarsa, useProperties yangi sahifani serverdan o'zi oladi (GET_PROPERTIES)
+  const { list, total, message } = useProperties({
+    page,
+    limit: LIMIT,
+    sort: "createdAt",
+  });
+  // Jami nechta sahifa borligi: masalan, 29 ta uy / 9 = 4 ta sahifa
+  const pageCount = Math.max(1, Math.ceil(total / LIMIT));
 
   if (device === "mobile") {
     return (
@@ -42,13 +54,20 @@ const PropertyList: NextPage = () => {
           <Filter />
         </Collapse>
         <Stack className="list-config">
-          {properties.map((property) => (
+          {list.length === 0 && <p>{message}</p>}
+          {list.map((property) => (
             <PropertyCard property={property} key={property.id} />
           ))}
         </Stack>
         <Stack className="pagination-config">
-          <Pagination page={1} count={1} shape="circular" color="primary" />
-          <span>Total {properties.length} properties available</span>
+          <Pagination
+            page={page}
+            count={pageCount}
+            onChange={(_, value) => setPage(value)}
+            shape="circular"
+            color="primary"
+          />
+          <span>Total {total} properties available</span>
         </Stack>
       </div>
     );
@@ -66,22 +85,24 @@ const PropertyList: NextPage = () => {
             </Stack>
             <Stack className="main-config" mb={"76px"}>
               <Stack className={"list-config"}>
-                {properties.map((property) => (
+                {list.length === 0 && <p>{message}</p>}
+                {list.map((property) => (
                   <PropertyCard property={property} key={property.id} />
                 ))}
               </Stack>
               <Stack className="pagination-config">
                 <Stack className="pagination-box">
                   <Pagination
-                    page={1}
-                    count={1}
+                    page={page}
+                    count={pageCount}
+                    onChange={(_, value) => setPage(value)}
                     shape="circular"
                     color="primary"
                   />
                 </Stack>
                 <Stack className="total-result">
                   <Typography>
-                    Total {properties.length} properties available
+                    Total {total} properties available
                   </Typography>
                 </Stack>
               </Stack>
