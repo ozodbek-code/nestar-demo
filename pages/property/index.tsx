@@ -1,11 +1,9 @@
 import withLayoutBasic from "@/libs/components/layout/LayoutBasic";
-import { Container, Stack } from "@mui/material";
+import { Container } from "@mui/material";
 import { NextPage } from "next";
 
 const PropertyList: NextPage = () => {
-    return (
-         <Container>PROPERTY LIST</Container>
-    );
+  return <Container>Property List</Container>;
 };
 
-export default withLayoutBasic(PropertyList);
+export default PropertyList;
