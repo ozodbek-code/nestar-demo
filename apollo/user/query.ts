@@ -49,7 +49,7 @@ export const GET_PROPERTY = gql`
 // Qaytadi:    list - uylar ro'yxati, metaCounter.total - jami uylar soni
 // Ishlatiladi: libs/hooks/useProperties.ts va pages/index.tsx
 export const GET_PROPERTIES = gql`
-  query GetProperties($input: PropertiesInquiry!) {
+  query GetProperties($input: PropertyInquiry!) {
     getProperties(input: $input) {
       list {
         _id

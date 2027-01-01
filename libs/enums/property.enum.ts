@@ -7,9 +7,8 @@ export enum PropertyType {
   HOUSE = "HOUSE",
 }
 
-// Uy holati: kutilmoqda, sotuvda, sotilgan, o'chirilgan
+// Uy holati: sotuvda, sotilgan, o'chirilgan
 export enum PropertyStatus {
-  HOLD = "HOLD",
   ACTIVE = "ACTIVE",
   SOLD = "SOLD",
   DELETE = "DELETE",
@@ -23,7 +22,7 @@ export enum PropertyLocation {
   DAEGU = "DAEGU",
   GYEONGJU = "GYEONGJU",
   GWANGJU = "GWANGJU",
-  JEONJU = "JEONJU",
-  DAEJEON = "DAEJEON",
+  CHONJU = "CHONJU",
+  DAEJON = "DAEJON",
   JEJU = "JEJU",
 }
